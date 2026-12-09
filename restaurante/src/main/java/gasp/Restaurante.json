@@ -1,0 +1,360 @@
+{
+  "Empleado": [
+    {
+      "id_empleado": 1,
+      "nombres": "Carlos Alberto",
+      "apellidos": "Mendoza Ruiz",
+      "telefono": "0991234567",
+      "cargo": "Mesero",
+      "usuario": "cmendoza",
+      "estado": "activo"
+    },
+    {
+      "id_empleado": 2,
+      "nombres": "Maria Fernanda",
+      "apellidos": "Lopez Torres",
+      "telefono": "0987654321",
+      "cargo": "Mesera",
+      "usuario": "mlopez",
+      "estado": "activo"
+    },
+    {
+      "id_empleado": 3,
+      "nombres": "Andres Felipe",
+      "apellidos": "Ramirez Soto",
+      "telefono": "0971122334",
+      "cargo": "Administrador",
+      "usuario": "aramirez",
+      "estado": "activo"
+    },
+    {
+      "id_empleado": 4,
+      "nombres": "Jorge Luis",
+      "apellidos": "Castro Vega",
+      "telefono": "0965544332",
+      "cargo": "Cocinero",
+      "usuario": "jcastro",
+      "estado": "activo"
+    },
+    {
+      "id_empleado": 5,
+      "nombres": "Lucia Gabriela",
+      "apellidos": "Ortiz Paredes",
+      "telefono": "0959988776",
+      "cargo": "Anfitriona",
+      "usuario": "lortiz",
+      "estado": "activo"
+    }
+  ],
+  "Mesa": [
+    {
+      "id_mesa": 1,
+      "numero_mesa": 1,
+      "capacidad": 2,
+      "ubicacion": "Ventana principal",
+      "estado": "disponible"
+    },
+    {
+      "id_mesa": 2,
+      "numero_mesa": 2,
+      "capacidad": 4,
+      "ubicacion": "Salon central",
+      "estado": "ocupada"
+    },
+    {
+      "id_mesa": 3,
+      "numero_mesa": 3,
+      "capacidad": 4,
+      "ubicacion": "Salon central",
+      "estado": "reservada"
+    },
+    {
+      "id_mesa": 4,
+      "numero_mesa": 4,
+      "capacidad": 6,
+      "ubicacion": "Terraza",
+      "estado": "ocupada"
+    },
+    {
+      "id_mesa": 5,
+      "numero_mesa": 5,
+      "capacidad": 8,
+      "ubicacion": "Salon privado",
+      "estado": "disponible"
+    }
+  ],
+  "Cliente": [
+    {
+      "id_cliente": 1,
+      "nombres": "Daniel Alejandro",
+      "apellidos": "Perez Molina",
+      "telefono": "0998765432",
+      "correo": "daniel.perez@example.com"
+    },
+    {
+      "id_cliente": 2,
+      "nombres": "Valentina Sofia",
+      "apellidos": "Gomez Rivera",
+      "telefono": "0981234567",
+      "correo": "valentina.gomez@example.com"
+    },
+    {
+      "id_cliente": 3,
+      "nombres": "Mateo Sebastian",
+      "apellidos": "Torres Castillo",
+      "telefono": "0978877665",
+      "correo": "mateo.torres@example.com"
+    },
+    {
+      "id_cliente": 4,
+      "nombres": "Camila Isabel",
+      "apellidos": "Vargas Leon",
+      "telefono": "0967788990",
+      "correo": "camila.vargas@example.com"
+    },
+    {
+      "id_cliente": 5,
+      "nombres": "Sebastian Emilio",
+      "apellidos": "Navarro Cordero",
+      "telefono": "0954433221",
+      "correo": "sebastian.navarro@example.com"
+    }
+  ],
+  "Producto": [
+    {
+      "id_producto": 1,
+      "nombre": "Seco de Pollo",
+      "descripcion": "Pollo guisado acompañado de arroz amarillo, maduro y ensalada.",
+      "categoria": "Plato principal",
+      "disponibilidad": true
+    },
+    {
+      "id_producto": 2,
+      "nombre": "Encebollado",
+      "descripcion": "Sopa tradicional de pescado albacora con yuca y cebolla curtida.",
+      "categoria": "Sopa",
+      "disponibilidad": true
+    },
+    {
+      "id_producto": 3,
+      "nombre": "Llapingachos",
+      "descripcion": "Tortillas de papa acompañadas de huevo frito, chorizo y aguacate.",
+      "categoria": "Plato principal",
+      "disponibilidad": true
+    },
+    {
+      "id_producto": 4,
+      "nombre": "Jugo de Mora",
+      "descripcion": "Bebida natural preparada con mora fresca.",
+      "categoria": "Bebida",
+      "disponibilidad": true
+    },
+    {
+      "id_producto": 5,
+      "nombre": "Flan de Vainilla",
+      "descripcion": "Postre tradicional horneado con baño de caramelo.",
+      "categoria": "Postre",
+      "disponibilidad": true
+    }
+  ],
+  "Pedido": [
+    {
+      "id_pedido": 1,
+      "id_cliente": 1,
+      "id_empleado": 1,
+      "id_mesa": 2,
+      "fecha_pedido": "2026-12-09T12:30:00",
+      "estado_pedido": "en_preparacion"
+    },
+    {
+      "id_pedido": 2,
+      "id_cliente": 2,
+      "id_empleado": 2,
+      "id_mesa": 1,
+      "fecha_pedido": "2026-12-09T12:45:00",
+      "estado_pedido": "registrado"
+    },
+    {
+      "id_pedido": 3,
+      "id_cliente": 3,
+      "id_empleado": 1,
+      "id_mesa": 4,
+      "fecha_pedido": "2026-12-09T13:00:00",
+      "estado_pedido": "listo"
+    },
+    {
+      "id_pedido": 4,
+      "id_cliente": 4,
+      "id_empleado": 2,
+      "id_mesa": 3,
+      "fecha_pedido": "2026-12-09T13:15:00",
+      "estado_pedido": "entregado"
+    },
+    {
+      "id_pedido": 5,
+      "id_cliente": 5,
+      "id_empleado": 1,
+      "id_mesa": 5,
+      "fecha_pedido": "2026-12-09T13:30:00",
+      "estado_pedido": "en_preparacion"
+    }
+  ],
+  "Cocina": [
+    {
+      "id_cocina": 1,
+      "nombre": "Cocina Principal",
+      "descripcion": "Preparacion de platos fuertes, guisos y sopas.",
+      "estado": "activa"
+    },
+    {
+      "id_cocina": 2,
+      "nombre": "Estacion de Bebidas",
+      "descripcion": "Preparacion de jugos naturales, batidos y refrescos.",
+      "estado": "activa"
+    },
+    {
+      "id_cocina": 3,
+      "nombre": "Area de Parrilla",
+      "descripcion": "Preparacion de carnes asadas, chorizos y guarniciones a la plancha.",
+      "estado": "activa"
+    },
+    {
+      "id_cocina": 4,
+      "nombre": "Reposteria y Postres",
+      "descripcion": "Emplatado y preparacion de postres frios y horneados.",
+      "estado": "activa"
+    },
+    {
+      "id_cocina": 5,
+      "nombre": "Cocina Fria y Entradas",
+      "descripcion": "Preparacion de ensaladas, ceviches y entradas frias.",
+      "estado": "activa"
+    }
+  ],
+  "Comanda": [
+    {
+      "id_comanda": 1,
+      "id_pedido": 1,
+      "id_cocina": 1,
+      "fecha_envio": "2026-12-09T12:32:00",
+      "estado_comanda": "en_preparacion",
+      "observaciones": "Servir el seco sin picante."
+    },
+    {
+      "id_comanda": 2,
+      "id_pedido": 2,
+      "id_cocina": 1,
+      "fecha_envio": "2026-12-09T12:47:00",
+      "estado_comanda": "pendiente",
+      "observaciones": "Encebollado con porcion extra de chifle."
+    },
+    {
+      "id_comanda": 3,
+      "id_pedido": 3,
+      "id_cocina": 3,
+      "fecha_envio": "2026-12-09T13:02:00",
+      "estado_comanda": "lista",
+      "observaciones": "Chorizo bien dorado."
+    },
+    {
+      "id_comanda": 4,
+      "id_pedido": 4,
+      "id_cocina": 2,
+      "fecha_envio": "2026-12-09T13:16:00",
+      "estado_comanda": "entregada",
+      "observaciones": "Jugos con poco hielo."
+    },
+    {
+      "id_comanda": 5,
+      "id_pedido": 5,
+      "id_cocina": 4,
+      "fecha_envio": "2026-12-09T13:32:00",
+      "estado_comanda": "en_preparacion",
+      "observaciones": "Postres para servir al final."
+    }
+  ],
+  "Detalle_Comanda": [
+    {
+      "id_detalle": 1,
+      "id_comanda": 1,
+      "id_producto": 1,
+      "cantidad": 2,
+      "observaciones": "Sin aji ni picante."
+    },
+    {
+      "id_detalle": 2,
+      "id_comanda": 2,
+      "id_producto": 2,
+      "cantidad": 3,
+      "observaciones": "Con bastante cebolla curtida."
+    },
+    {
+      "id_detalle": 3,
+      "id_comanda": 3,
+      "id_producto": 3,
+      "cantidad": 2,
+      "observaciones": "Huevo termino medio."
+    },
+    {
+      "id_detalle": 4,
+      "id_comanda": 4,
+      "id_producto": 4,
+      "cantidad": 4,
+      "observaciones": "Bajos en azucar."
+    },
+    {
+      "id_detalle": 5,
+      "id_comanda": 5,
+      "id_producto": 5,
+      "cantidad": 2,
+      "observaciones": "Con caramelo extra."
+    }
+  ],
+  "Reserva": [
+    {
+      "id_reserva": 1,
+      "id_cliente": 4,
+      "id_mesa": 3,
+      "fecha_reserva": "2026-12-09T19:00:00",
+      "numero_personas": 4,
+      "estado_reserva": "confirmada",
+      "observaciones": "Celebracion de cumpleaños familiar."
+    },
+    {
+      "id_reserva": 2,
+      "id_cliente": 1,
+      "id_mesa": 5,
+      "fecha_reserva": "2026-12-10T20:00:00",
+      "numero_personas": 7,
+      "estado_reserva": "pendiente",
+      "observaciones": "Reunion de trabajo, solicitan zona tranquila."
+    },
+    {
+      "id_reserva": 3,
+      "id_cliente": 2,
+      "id_mesa": 1,
+      "fecha_reserva": "2026-12-11T13:00:00",
+      "numero_personas": 2,
+      "estado_reserva": "confirmada",
+      "observaciones": "Mesa junto a la ventana."
+    },
+    {
+      "id_reserva": 4,
+      "id_cliente": 3,
+      "id_mesa": 4,
+      "fecha_reserva": "2026-12-12T14:30:00",
+      "numero_personas": 5,
+      "estado_reserva": "confirmada",
+      "observaciones": "Almuerzo en terraza."
+    },
+    {
+      "id_reserva": 5,
+      "id_cliente": 5,
+      "id_mesa": 2,
+      "fecha_reserva": "2026-12-13T19:30:00",
+      "numero_personas": 4,
+      "estado_reserva": "pendiente",
+      "observaciones": "Requieren silla para bebe."
+    }
+  ]
+}
