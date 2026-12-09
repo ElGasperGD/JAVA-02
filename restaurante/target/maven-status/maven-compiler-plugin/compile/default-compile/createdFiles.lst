@@ -1,1 +1,14 @@
+gasp\Main.class
 gasp\App.class
+gasp\ModeloRestaurante$Cliente.class
+gasp\ModeloRestaurante$Empleado.class
+gasp\ModeloRestaurante$SistemaRestaurante.class
+gasp\ModeloRestaurante$Reserva.class
+gasp\ModeloRestaurante.class
+gasp\ModeloRestaurante$DetalleComanda.class
+gasp\ModeloRestaurante$Cocina.class
+gasp\AppLeerJson.class
+gasp\ModeloRestaurante$Pedido.class
+gasp\ModeloRestaurante$Mesa.class
+gasp\ModeloRestaurante$Producto.class
+gasp\ModeloRestaurante$Comanda.class
