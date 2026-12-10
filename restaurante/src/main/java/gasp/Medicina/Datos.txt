@@ -1,0 +1,3 @@
+P001;Paracetamol;BAYER;10;2.00
+AC43;Acetaminofen;CALOX;5;0.20
+AS33;Aspirina;Advance;20;3.60
