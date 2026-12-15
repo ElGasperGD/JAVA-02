@@ -1,10 +1,9 @@
-package Med;
 
-import Med.dominio.Medicina;
-import Med.infraestructura.MedicinaRepositorioJSON;
-import Med.infraestructura.MedicinaRepositorioTXT;
-import Med.presentacion.MedicinaConsola;
-import Med.presentacion.MedicinaHTML;
+import dominio.Medicina;
+import infraestructura.MedicinaRepositorioJSON;
+import infraestructura.MedicinaRepositorioTXT;
+import presentacion.MedicinaConsola;
+import presentacion.MedicinaHTML;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,8 +24,8 @@ public class Main {
             lista = repo.getAll();
         } else if (tipoArchivo.equalsIgnoreCase("JSON")) {
             // Caso 2: Archivo JSON
-            MedicinaRepositorioJSON repo = new MedicinaRepositorioJSON(nombreArchivo);
-            lista = repo.getAll();
+             MedicinaRepositorioJSON repo = new MedicinaRepositorioJSON(nombreArchivo);
+             lista = repo.getAll();
         } else {
             System.out.println("Tipo de archivo no soportado: " + tipoArchivo);
             return;
