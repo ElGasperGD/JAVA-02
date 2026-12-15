@@ -1,0 +1,23 @@
+[
+  {
+    "codigo": "PC23",
+    "nombre": "Paracetamol Forte",
+    "cantidad": 4,
+    "precio": 0.15,
+    "laboratorio": "BAYER"
+  },
+  {
+    "codigo": "AC22",
+    "nombre": "Acetaminofen",
+    "cantidad": 3,
+    "precio": 0.08,
+    "laboratorio": "MK"
+  },
+  {
+    "codigo": "AS15",
+    "nombre": "Aspirina",
+    "cantidad": 2,
+    "precio": 0.08,
+    "laboratorio": "ADVANCED"
+  }
+]

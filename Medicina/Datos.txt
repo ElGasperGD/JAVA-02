@@ -1,3 +1,4 @@
-P001;Paracetamol;BAYER;10;2.00
-AC43;Acetaminofen;CALOX;5;0.20
-AS33;Aspirina;Advance;20;3.60
+PC23;Paracetamol Forte;4;0.15;BAYER
+AC22;Acetaminofen;3;0.08;MK
+AS15;Aspirina;2;0.08;ADVANCED
+PC12;Paracetamol;1;0.15;BAYER
