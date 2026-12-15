@@ -5,7 +5,9 @@ gasp\ModeloRestaurante$Empleado.class
 gasp\ModeloRestaurante$SistemaRestaurante.class
 gasp\ModeloRestaurante$Reserva.class
 gasp\ModeloRestaurante.class
+Medicina.class
 gasp\ModeloRestaurante$DetalleComanda.class
+MainMedicina.class
 gasp\ModeloRestaurante$Cocina.class
 gasp\AppLeerJson.class
 gasp\ModeloRestaurante$Pedido.class
