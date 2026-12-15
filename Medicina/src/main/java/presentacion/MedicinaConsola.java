@@ -3,13 +3,14 @@ package presentacion;
 import dominio.Medicina;
 import java.util.List;
 
-public class MedicinaConsola {
+public class MedicinaConsola implements MedicinaSalida {
 
     // ATRIBUTOS
 
     // CONSTRUCTOR
 
     // METODOS
+@Override
     public void show(List<Medicina> lista) {
         int contador = 0;
         for (Medicina medicina : lista) {

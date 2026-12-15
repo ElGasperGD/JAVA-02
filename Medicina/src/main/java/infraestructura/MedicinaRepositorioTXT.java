@@ -1,35 +1,36 @@
 package infraestructura;
 
-import dominio.Medicina;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+// Si Medicina está en otro paquete, agrégale su import, ej.:
+import dominio.Medicina;
 
-public class MedicinaRepositorioTXT {
-    // ATRIBUTOS
+public class MedicinaRepositorioTXT implements MedicinaRepositorio {
     private String nombreArchivo;
 
-    // CONSTRUCTOR
     public MedicinaRepositorioTXT(String nombreArchivo) {
         this.nombreArchivo = nombreArchivo;
     }
 
-    // METODOS
+    @Override
     public List<Medicina> getAll() {
         try {
             List<String> datos = Files.readAllLines(Path.of(nombreArchivo));
             List<Medicina> lista = new ArrayList<>();
 
             for (String fila : datos) {
-	System.out.println("fila " + fila);
+                if (fila.isBlank()) {
+                    continue;
+                }
+                System.out.println("fila " + fila);
                 String[] campo = fila.split(";");
-                String codigo = campo[0];
-                String nombre = campo[1];
-                String cantidad = campo[2];
-                String precio = campo[3];
-                String laboratorio = campo[4];
+                String codigo = campo[0].trim();
+                String nombre = campo[1].trim();
+                String cantidad = campo[2].trim();
+                String precio = campo[3].trim();
+                String laboratorio = campo[4].trim();
 
                 Medicina medicina = new Medicina(codigo, nombre, cantidad, precio, laboratorio);
                 lista.add(medicina);
@@ -37,7 +38,7 @@ public class MedicinaRepositorioTXT {
 
             return lista;
         } catch (Exception e) {
-            throw new RuntimeException("Error lectura archivo TXT: ", e);
+            throw new RuntimeException("Error lectura archivo TXT: " + nombreArchivo, e);
         }
     }
 }

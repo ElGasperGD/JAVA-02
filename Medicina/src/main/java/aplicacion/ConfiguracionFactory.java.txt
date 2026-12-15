@@ -1,0 +1,33 @@
+package aplicacion;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import dominio.Configuracion;
+
+public class ConfiguracionFactory {
+
+    public static Configuracion get() throws IOException {
+        String contenido = Files.readString(Path.of("config.json"));
+        JsonArray datos = JsonParser.parseString(contenido).getAsJsonArray();
+
+        for (JsonElement elemento : datos) {
+            JsonObject campos = elemento.getAsJsonObject();
+            return new Configuracion(
+                    campos.get("tipoArchivo").getAsString(),
+                    campos.get("nombreArchivo").getAsString(),
+                    campos.get("tipoSalida").getAsString(),
+                    campos.get("nombreArchivoHTML").getAsString(),
+                    campos.get("nombrePantillaHTML").getAsString()
+            );
+        }
+
+        throw new RuntimeException("No se encontró configuración en config.json");
+    }
+}

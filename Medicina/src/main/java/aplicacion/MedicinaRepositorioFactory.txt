@@ -1,0 +1,19 @@
+package aplicacion;
+
+import infraestructura.MedicinaRepositorio;
+import infraestructura.MedicinaRepositorioJSON;
+import infraestructura.MedicinaRepositorioTXT;
+
+public class MedicinaRepositorioFactory {
+
+    public static MedicinaRepositorio get(String tipoArchivo, String nombreArchivo) {
+        if (tipoArchivo == null) {
+            throw new RuntimeException("Error al crear el repositorio");
+        }
+        return switch (tipoArchivo.toUpperCase()) {
+            case "TXT" -> new MedicinaRepositorioTXT(nombreArchivo);
+            case "JSON" -> new MedicinaRepositorioJSON(nombreArchivo);
+            default -> throw new RuntimeException("Error al crear el repositorio");
+        };
+    }
+}

@@ -1,0 +1,8 @@
+infraestructura\MedicinaRepositorioJSON.class
+Main.class
+infraestructura\MedicinaRepositorioTXT.class
+infraestructura\MedicinaRepositorio.class
+presentacion\MedicinaConsola.class
+presentacion\MedicinaSalida.class
+dominio\Medicina.class
+presentacion\MedicinaHTML.class
