@@ -10,6 +10,7 @@ gasp\presentacion\RestauranteHTML.class
 gasp\infraestructura\RestauranteRepositorio.class
 gasp\dominio\SistemaRestaurante.class
 gasp\infraestructura\RestauranteRepositorioJSON.class
+gasp\aplicacion\PresentacionFactory.class
 gasp\dominio\Mesa.class
 gasp\dominio\Empleado.class
 gasp\aplicacion\RestauranteRepositorioFactory.class
