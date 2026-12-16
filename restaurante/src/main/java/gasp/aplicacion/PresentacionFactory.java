@@ -4,22 +4,23 @@ import gasp.dominio.Configuracion;
 import gasp.dominio.SistemaRestaurante;
 import gasp.presentacion.RestauranteConsola;
 import gasp.presentacion.RestauranteHTML;
+import gasp.presentacion.RestauranteVentana;
 
 public class PresentacionFactory {
 
     public static void mostrar(Configuracion config, SistemaRestaurante sistema) {
-        String tipoSalida = config.getTipoSalida();
+        String tipo = (config != null && config.getTipoSalida() != null)
+                ? config.getTipoSalida().trim()
+                : "Consola";
 
-        if ("CONSOLA".equalsIgnoreCase(tipoSalida)) {
-            new RestauranteConsola().show(sistema);
-        } else if ("HTML".equalsIgnoreCase(tipoSalida)) {
-            new RestauranteConsola().show(sistema);
-            new RestauranteHTML(
+        switch (tipo) {
+            case "Consola" -> new RestauranteConsola().show(sistema);
+            case "HTML" -> new RestauranteHTML(
                     config.getNombreArchivoHTML(),
                     config.getNombrePlantillaHTML()
             ).show(sistema);
-        } else {
-            System.out.println("Tipo de salida no soportado: " + tipoSalida);
+            case "Ventana" -> new RestauranteVentana("Sistema Restaurante", 950, 620).show(sistema);
+            default -> throw new RuntimeException("El tipo de salida no está disponible: " + tipo);
         }
     }
 }

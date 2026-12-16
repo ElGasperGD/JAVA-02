@@ -2,7 +2,7 @@
   {
     "TipoArhivo": "JSON",
     "nombreArchivo": "datos.json",
-    "tipoSalida": "HTML",
+    "tipoSalida": "Ventana",
     "nombreArchivoHTML": "lista.html",
     "nombrePantillaHTML": "plantillaHTML.txt"
   }

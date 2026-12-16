@@ -4,10 +4,12 @@ gasp\dominio\DetalleComanda.class
 gasp\infraestructura\RestauranteRepositorioTXT.class
 gasp\aplicacion\ConfiguracionFactory.class
 gasp\dominio\Cliente.class
+gasp\presentacion\RestauranteVentana$1.class
 gasp\dominio\Comanda.class
 gasp\presentacion\RestauranteConsola.class
 gasp\presentacion\RestauranteHTML.class
 gasp\infraestructura\RestauranteRepositorio.class
+gasp\presentacion\RestauranteVentana.class
 gasp\dominio\SistemaRestaurante.class
 gasp\infraestructura\RestauranteRepositorioJSON.class
 gasp\aplicacion\PresentacionFactory.class
