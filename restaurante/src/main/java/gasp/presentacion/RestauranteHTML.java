@@ -17,20 +17,25 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class RestauranteHTML {
+
     private final String archivoSalida;
     private final String archivoPlantilla;
-
-    public RestauranteHTML(String archivoSalida) {
-        this(archivoSalida, "plantillaHTML.txt");
-    }
+    private final String titulo;
 
     public RestauranteHTML(String archivoSalida, String archivoPlantilla) {
-        this.archivoSalida = (archivoSalida != null && !archivoSalida.isBlank())
-                ? archivoSalida.trim()
-                : "lista.html";
-        this.archivoPlantilla = (archivoPlantilla != null && !archivoPlantilla.isBlank())
-                ? archivoPlantilla.trim()
-                : "plantillaHTML.txt";
+        this(archivoSalida, archivoPlantilla, "");
+    }
+
+    public RestauranteHTML(String archivoSalida, String archivoPlantilla, String titulo) {
+        if (archivoSalida == null || archivoSalida.isBlank()) {
+            throw new IllegalArgumentException("Debe indicar el archivo de salida HTML.");
+        }
+        if (archivoPlantilla == null || archivoPlantilla.isBlank()) {
+            throw new IllegalArgumentException("Debe indicar el archivo de plantilla HTML.");
+        }
+        this.archivoSalida = archivoSalida.trim();
+        this.archivoPlantilla = archivoPlantilla.trim();
+        this.titulo = titulo != null ? titulo.trim() : "";
     }
 
     public void show(SistemaRestaurante sistema) {
@@ -38,63 +43,37 @@ public class RestauranteHTML {
             sistema = new SistemaRestaurante();
         }
 
-        String plantilla = cargarPlantilla();
-        String contenidoHtml = construirTablas(sistema);
-        String resumen = "Empleados: " + sistema.getEmpleados().size()
-                + " | Mesas: " + sistema.getMesas().size()
-                + " | Clientes: " + sistema.getClientes().size()
-                + " | Productos: " + sistema.getProductos().size()
-                + " | Pedidos: " + sistema.getPedidos().size()
-                + " | Cocinas: " + sistema.getCocinas().size()
-                + " | Comandas: " + sistema.getComandas().size()
-                + " | Detalles: " + sistema.getDetallesComanda().size()
-                + " | Reservas: " + sistema.getReservas().size();
-
-        String htmlFinal = plantilla
-                .replace("{{TITULO}}", escaparHtml("Sistema Restaurante"))
-                .replace("{{RESUMEN}}", escaparHtml(resumen))
-                .replace("{{CONTENIDO}}", contenidoHtml);
-
         try {
+            String plantilla = cargarPlantilla();
+            String contenidoHtml = construirTablas(sistema);
+            String resumen = "Empleados: " + sistema.getEmpleados().size()
+                    + " | Mesas: " + sistema.getMesas().size()
+                    + " | Clientes: " + sistema.getClientes().size()
+                    + " | Productos: " + sistema.getProductos().size()
+                    + " | Pedidos: " + sistema.getPedidos().size()
+                    + " | Cocinas: " + sistema.getCocinas().size()
+                    + " | Comandas: " + sistema.getComandas().size()
+                    + " | Detalles: " + sistema.getDetallesComanda().size()
+                    + " | Reservas: " + sistema.getReservas().size();
+
+            String htmlFinal = plantilla
+                    .replace("{{TITULO}}", escaparHtml(titulo))
+                    .replace("{{RESUMEN}}", escaparHtml(resumen))
+                    .replace("{{CONTENIDO}}", contenidoHtml);
+
             Files.writeString(Path.of(archivoSalida), htmlFinal, StandardCharsets.UTF_8);
             System.out.println("HTML generado en: " + archivoSalida);
         } catch (IOException e) {
-            System.out.println("Error al escribir el archivo HTML " + archivoSalida + ": " + e.getMessage());
+            throw new RuntimeException("Error procesando HTML (" + archivoSalida + " / " + archivoPlantilla + ")", e);
         }
     }
 
-    private String cargarPlantilla() {
+    private String cargarPlantilla() throws IOException {
         Path ruta = Path.of(archivoPlantilla);
-        if (Files.exists(ruta)) {
-            try {
-                return Files.readString(ruta, StandardCharsets.UTF_8);
-            } catch (IOException e) {
-                System.out.println("Aviso: no se pudo leer " + archivoPlantilla + ", se usará plantilla base.");
-            }
-        } else {
-            System.out.println("Aviso: no se encontró " + archivoPlantilla + ", se usará plantilla base.");
+        if (!Files.exists(ruta)) {
+            throw new IOException("No se encontró el archivo de plantilla: " + archivoPlantilla);
         }
-
-        return """
-                <!DOCTYPE html>
-                <html lang="es">
-                <head>
-                  <meta charset="UTF-8">
-                  <title>{{TITULO}}</title>
-                  <style>
-                    body { font-family: Arial, sans-serif; margin: 24px; }
-                    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
-                    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-                    th { background-color: #222; color: #fff; }
-                  </style>
-                </head>
-                <body>
-                  <h1>{{TITULO}}</h1>
-                  <p>{{RESUMEN}}</p>
-                  {{CONTENIDO}}
-                </body>
-                </html>
-                """;
+        return Files.readString(ruta, StandardCharsets.UTF_8);
     }
 
     private String construirTablas(SistemaRestaurante sistema) {
