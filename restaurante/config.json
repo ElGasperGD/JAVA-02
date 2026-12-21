@@ -1,9 +1,12 @@
 [
   {
-    "TipoArhivo": "JSON",
-    "nombreArchivo": "datos/datos.json",
+    "TipoEntrada": "MYSQL",
+    "nombreArchivo": "datos/restaurante.json",
     "tipoSalida": "Ventana",
     "nombreArchivoHTML": "resultados/lista.html",
-    "nombrePantillaHTML": "recursos/plantillaHTML.txt"
+    "nombrePlantillaHTML": "recursos/plantillaHTML.txt",
+    "DB_Database": "jdbc:mysql://localhost:3308/restaurantedb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true",
+    "DB_User": "admin",
+    "DB_Password": "admin"
   }
 ]

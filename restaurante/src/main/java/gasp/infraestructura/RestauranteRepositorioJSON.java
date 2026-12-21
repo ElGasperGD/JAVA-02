@@ -19,12 +19,16 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 
 public class RestauranteRepositorioJSON implements RestauranteRepositorio {
+
+    // // Atributos
     private final String nombreArchivo;
 
+    // // Constructores
     public RestauranteRepositorioJSON(String nombreArchivo) {
         this.nombreArchivo = nombreArchivo;
     }
 
+    // // Métodos
     @Override
     public SistemaRestaurante getSistema() {
         try {

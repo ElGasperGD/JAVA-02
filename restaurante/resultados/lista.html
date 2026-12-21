@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistema Restaurante</title>
+  <title></title>
   <style>
     :root {
       --bg-page: #f4f6f9;
@@ -20,9 +20,7 @@
       --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -87,16 +85,20 @@
       background-color: var(--accent);
     }
 
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
     table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
       font-size: 0.92rem;
     }
 
@@ -121,9 +123,7 @@
       vertical-align: top;
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+    tr:last-child td { border-bottom: none; }
 
     tbody tr:nth-child(even) td,
     tr:nth-child(even) td {
@@ -143,29 +143,20 @@
     }
 
     @media (max-width: 768px) {
-      body {
-        padding: 16px 12px;
-      }
-
-      h1 {
-        font-size: 1.4rem;
-      }
-
-      table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-      }
+      body { padding: 16px 12px; }
+      h1 { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header-card">
-      <h1>Sistema Restaurante</h1>
+      <h1></h1>
       <p class="resumen">Empleados: 5 | Mesas: 5 | Clientes: 5 | Productos: 5 | Pedidos: 5 | Cocinas: 5 | Comandas: 5 | Detalles: 5 | Reservas: 5</p>
     </div>
-    <h2>Empleados</h2><table><tr><th>ID</th><th>Nombres</th><th>Apellidos</th><th>Teléfono</th><th>Cargo</th><th>Usuario</th><th>Estado</th></tr><tr><td>1</td><td>Carlos Alberto</td><td>Mendoza Ruiz</td><td>0991234567</td><td>Mesero</td><td>cmendoza</td><td>activo</td></tr><tr><td>2</td><td>Maria Fernanda</td><td>Lopez Torres</td><td>0987654321</td><td>Mesera</td><td>mlopez</td><td>activo</td></tr><tr><td>3</td><td>Andres Felipe</td><td>Ramirez Soto</td><td>0971122334</td><td>Administrador</td><td>aramirez</td><td>activo</td></tr><tr><td>4</td><td>Jorge Luis</td><td>Castro Vega</td><td>0965544332</td><td>Cocinero</td><td>jcastro</td><td>activo</td></tr><tr><td>5</td><td>Lucia Gabriela</td><td>Ortiz Paredes</td><td>0959988776</td><td>Anfitriona</td><td>lortiz</td><td>activo</td></tr></table><h2>Mesas</h2><table><tr><th>ID</th><th>Número</th><th>Capacidad</th><th>Ubicación</th><th>Estado</th></tr><tr><td>1</td><td>1</td><td>2</td><td>Ventana principal</td><td>disponible</td></tr><tr><td>2</td><td>2</td><td>4</td><td>Salon central</td><td>ocupada</td></tr><tr><td>3</td><td>3</td><td>4</td><td>Salon central</td><td>reservada</td></tr><tr><td>4</td><td>4</td><td>6</td><td>Terraza</td><td>ocupada</td></tr><tr><td>5</td><td>5</td><td>8</td><td>Salon privado</td><td>disponible</td></tr></table><h2>Clientes</h2><table><tr><th>ID</th><th>Nombres</th><th>Apellidos</th><th>Teléfono</th><th>Correo</th></tr><tr><td>1</td><td>Daniel Alejandro</td><td>Perez Molina</td><td>0998765432</td><td>daniel.perez@example.com</td></tr><tr><td>2</td><td>Valentina Sofia</td><td>Gomez Rivera</td><td>0981234567</td><td>valentina.gomez@example.com</td></tr><tr><td>3</td><td>Mateo Sebastian</td><td>Torres Castillo</td><td>0978877665</td><td>mateo.torres@example.com</td></tr><tr><td>4</td><td>Camila Isabel</td><td>Vargas Leon</td><td>0967788990</td><td>camila.vargas@example.com</td></tr><tr><td>5</td><td>Sebastian Emilio</td><td>Navarro Cordero</td><td>0954433221</td><td>sebastian.navarro@example.com</td></tr></table><h2>Productos</h2><table><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Categoría</th><th>Disponible</th></tr><tr><td>1</td><td>Seco de Pollo</td><td>Pollo guisado acompañado de arroz amarillo, maduro y ensalada.</td><td>Plato principal</td><td>true</td></tr><tr><td>2</td><td>Encebollado</td><td>Sopa tradicional de pescado albacora con yuca y cebolla curtida.</td><td>Sopa</td><td>true</td></tr><tr><td>3</td><td>Llapingachos</td><td>Tortillas de papa acompañadas de huevo frito, chorizo y aguacate.</td><td>Plato principal</td><td>true</td></tr><tr><td>4</td><td>Jugo de Mora</td><td>Bebida natural preparada con mora fresca.</td><td>Bebida</td><td>true</td></tr><tr><td>5</td><td>Flan de Vainilla</td><td>Postre tradicional horneado con baño de caramelo.</td><td>Postre</td><td>true</td></tr></table><h2>Pedidos</h2><table><tr><th>ID</th><th>Cliente ID</th><th>Empleado ID</th><th>Mesa ID</th><th>Fecha/Hora</th><th>Estado</th></tr><tr><td>1</td><td>1</td><td>1</td><td>2</td><td>2026-12-09T12:30</td><td>en_preparacion</td></tr><tr><td>2</td><td>2</td><td>2</td><td>1</td><td>2026-12-09T12:45</td><td>registrado</td></tr><tr><td>3</td><td>3</td><td>1</td><td>4</td><td>2026-12-09T13:00</td><td>listo</td></tr><tr><td>4</td><td>4</td><td>2</td><td>3</td><td>2026-12-09T13:15</td><td>entregado</td></tr><tr><td>5</td><td>5</td><td>1</td><td>5</td><td>2026-12-09T13:30</td><td>en_preparacion</td></tr></table><h2>Cocinas</h2><table><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th></tr><tr><td>1</td><td>Cocina Principal</td><td>Preparacion de platos fuertes, guisos y sopas.</td><td>activa</td></tr><tr><td>2</td><td>Estacion de Bebidas</td><td>Preparacion de jugos naturales, batidos y refrescos.</td><td>activa</td></tr><tr><td>3</td><td>Area de Parrilla</td><td>Preparacion de carnes asadas, chorizos y guarniciones a la plancha.</td><td>activa</td></tr><tr><td>4</td><td>Reposteria y Postres</td><td>Emplatado y preparacion de postres frios y horneados.</td><td>activa</td></tr><tr><td>5</td><td>Cocina Fria y Entradas</td><td>Preparacion de ensaladas, ceviches y entradas frias.</td><td>activa</td></tr></table><h2>Comandas</h2><table><tr><th>ID</th><th>Pedido ID</th><th>Cocina ID</th><th>Fecha/Hora</th><th>Estado</th><th>Observación</th></tr><tr><td>1</td><td>1</td><td>1</td><td>2026-12-09T12:32</td><td>en_preparacion</td><td>Servir el seco sin picante.</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2026-12-09T12:47</td><td>pendiente</td><td>Encebollado con porcion extra de chifle.</td></tr><tr><td>3</td><td>3</td><td>3</td><td>2026-12-09T13:02</td><td>lista</td><td>Chorizo bien dorado.</td></tr><tr><td>4</td><td>4</td><td>2</td><td>2026-12-09T13:16</td><td>entregada</td><td>Jugos con poco hielo.</td></tr><tr><td>5</td><td>5</td><td>4</td><td>2026-12-09T13:32</td><td>en_preparacion</td><td>Postres para servir al final.</td></tr></table><h2>Detalles de Comanda</h2><table><tr><th>ID</th><th>Comanda ID</th><th>Producto ID</th><th>Cantidad</th><th>Nota</th></tr><tr><td>1</td><td>1</td><td>1</td><td>2</td><td>Sin aji ni picante.</td></tr><tr><td>2</td><td>2</td><td>2</td><td>3</td><td>Con bastante cebolla curtida.</td></tr><tr><td>3</td><td>3</td><td>3</td><td>2</td><td>Huevo termino medio.</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>Bajos en azucar.</td></tr><tr><td>5</td><td>5</td><td>5</td><td>2</td><td>Con caramelo extra.</td></tr></table><h2>Reservas</h2><table><tr><th>ID</th><th>Cliente ID</th><th>Mesa ID</th><th>Fecha/Hora</th><th>Personas</th><th>Estado</th><th>Observación</th></tr><tr><td>1</td><td>4</td><td>3</td><td>2026-12-09T19:00</td><td>4</td><td>confirmada</td><td>Celebracion de cumpleaños familiar.</td></tr><tr><td>2</td><td>1</td><td>5</td><td>2026-12-10T20:00</td><td>7</td><td>pendiente</td><td>Reunion de trabajo, solicitan zona tranquila.</td></tr><tr><td>3</td><td>2</td><td>1</td><td>2026-12-11T13:00</td><td>2</td><td>confirmada</td><td>Mesa junto a la ventana.</td></tr><tr><td>4</td><td>3</td><td>4</td><td>2026-12-12T14:30</td><td>5</td><td>confirmada</td><td>Almuerzo en terraza.</td></tr><tr><td>5</td><td>5</td><td>2</td><td>2026-12-13T19:30</td><td>4</td><td>pendiente</td><td>Requieren silla para bebe.</td></tr></table>
+    <div class="table-wrap">
+      <h2>Empleados</h2><table><tr><th>ID</th><th>Nombres</th><th>Apellidos</th><th>Teléfono</th><th>Cargo</th><th>Usuario</th><th>Estado</th></tr><tr><td>1</td><td>Carlos Alberto</td><td>Mendoza Ruiz</td><td>0991234567</td><td>Mesero</td><td>cmendoza</td><td>activo</td></tr><tr><td>2</td><td>Maria Fernanda</td><td>Lopez Torres</td><td>0987654321</td><td>Mesera</td><td>mlopez</td><td>activo</td></tr><tr><td>3</td><td>Andres Felipe</td><td>Ramirez Soto</td><td>0971122334</td><td>Administrador</td><td>aramirez</td><td>activo</td></tr><tr><td>4</td><td>Jorge Luis</td><td>Castro Vega</td><td>0965544332</td><td>Cocinero</td><td>jcastro</td><td>activo</td></tr><tr><td>5</td><td>Lucia Gabriela</td><td>Ortiz Paredes</td><td>0959988776</td><td>Anfitriona</td><td>lortiz</td><td>activo</td></tr></table><h2>Mesas</h2><table><tr><th>ID</th><th>Número</th><th>Capacidad</th><th>Ubicación</th><th>Estado</th></tr><tr><td>1</td><td>1</td><td>2</td><td>Ventana principal</td><td>disponible</td></tr><tr><td>2</td><td>2</td><td>4</td><td>Salon central</td><td>ocupada</td></tr><tr><td>3</td><td>3</td><td>4</td><td>Salon central</td><td>reservada</td></tr><tr><td>4</td><td>4</td><td>6</td><td>Terraza</td><td>ocupada</td></tr><tr><td>5</td><td>5</td><td>8</td><td>Salon privado</td><td>disponible</td></tr></table><h2>Clientes</h2><table><tr><th>ID</th><th>Nombres</th><th>Apellidos</th><th>Teléfono</th><th>Correo</th></tr><tr><td>1</td><td>Daniel Alejandro</td><td>Perez Molina</td><td>0998765432</td><td>daniel.perez@example.com</td></tr><tr><td>2</td><td>Valentina Sofia</td><td>Gomez Rivera</td><td>0981234567</td><td>valentina.gomez@example.com</td></tr><tr><td>3</td><td>Mateo Sebastian</td><td>Torres Castillo</td><td>0978877665</td><td>mateo.torres@example.com</td></tr><tr><td>4</td><td>Camila Isabel</td><td>Vargas Leon</td><td>0967788990</td><td>camila.vargas@example.com</td></tr><tr><td>5</td><td>Sebastian Emilio</td><td>Navarro Cordero</td><td>0954433221</td><td>sebastian.navarro@example.com</td></tr></table><h2>Productos</h2><table><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Categoría</th><th>Disponible</th></tr><tr><td>1</td><td>Seco de Pollo</td><td>Pollo guisado acompaado de arroz amarillo, maduro y ensalada.</td><td>Plato principal</td><td>true</td></tr><tr><td>2</td><td>Encebollado</td><td>Sopa tradicional de pescado albacora con yuca y cebolla curtida.</td><td>Sopa</td><td>true</td></tr><tr><td>3</td><td>Llapingachos</td><td>Tortillas de papa acompaadas de huevo frito, chorizo y aguacate.</td><td>Plato principal</td><td>true</td></tr><tr><td>4</td><td>Jugo de Mora</td><td>Bebida natural preparada con mora fresca.</td><td>Bebida</td><td>true</td></tr><tr><td>5</td><td>Flan de Vainilla</td><td>Postre tradicional horneado con bao de caramelo.</td><td>Postre</td><td>true</td></tr></table><h2>Pedidos</h2><table><tr><th>ID</th><th>Cliente ID</th><th>Empleado ID</th><th>Mesa ID</th><th>Fecha/Hora</th><th>Estado</th></tr><tr><td>1</td><td>1</td><td>1</td><td>2</td><td>2026-12-09T07:30</td><td>en_preparacion</td></tr><tr><td>2</td><td>2</td><td>2</td><td>1</td><td>2026-12-09T07:45</td><td>registrado</td></tr><tr><td>3</td><td>3</td><td>1</td><td>4</td><td>2026-12-09T08:00</td><td>listo</td></tr><tr><td>4</td><td>4</td><td>2</td><td>3</td><td>2026-12-09T08:15</td><td>entregado</td></tr><tr><td>5</td><td>5</td><td>1</td><td>5</td><td>2026-12-09T08:30</td><td>en_preparacion</td></tr></table><h2>Cocinas</h2><table><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th></tr><tr><td>1</td><td>Cocina Principal</td><td>Preparacion de platos fuertes, guisos y sopas.</td><td>activa</td></tr><tr><td>2</td><td>Estacion de Bebidas</td><td>Preparacion de jugos naturales, batidos y refrescos.</td><td>activa</td></tr><tr><td>3</td><td>Area de Parrilla</td><td>Preparacion de carnes asadas, chorizos y guarniciones a la plancha.</td><td>activa</td></tr><tr><td>4</td><td>Reposteria y Postres</td><td>Emplatado y preparacion de postres frios y horneados.</td><td>activa</td></tr><tr><td>5</td><td>Cocina Fria y Entradas</td><td>Preparacion de ensaladas, ceviches y entradas frias.</td><td>activa</td></tr></table><h2>Comandas</h2><table><tr><th>ID</th><th>Pedido ID</th><th>Cocina ID</th><th>Fecha/Hora</th><th>Estado</th><th>Observación</th></tr><tr><td>1</td><td>1</td><td>1</td><td>2026-12-09T07:32</td><td>en_preparacion</td><td>Servir el seco sin picante.</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2026-12-09T07:47</td><td>pendiente</td><td>Encebollado con porcion extra de chifle.</td></tr><tr><td>3</td><td>3</td><td>3</td><td>2026-12-09T08:02</td><td>lista</td><td>Chorizo bien dorado.</td></tr><tr><td>4</td><td>4</td><td>2</td><td>2026-12-09T08:16</td><td>entregada</td><td>Jugos con poco hielo.</td></tr><tr><td>5</td><td>5</td><td>4</td><td>2026-12-09T08:32</td><td>en_preparacion</td><td>Postres para servir al final.</td></tr></table><h2>Detalles de Comanda</h2><table><tr><th>ID</th><th>Comanda ID</th><th>Producto ID</th><th>Cantidad</th><th>Nota</th></tr><tr><td>1</td><td>1</td><td>1</td><td>2</td><td>Sin aji ni picante.</td></tr><tr><td>2</td><td>2</td><td>2</td><td>3</td><td>Con bastante cebolla curtida.</td></tr><tr><td>3</td><td>3</td><td>3</td><td>2</td><td>Huevo termino medio.</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>Bajos en azucar.</td></tr><tr><td>5</td><td>5</td><td>5</td><td>2</td><td>Con caramelo extra.</td></tr></table><h2>Reservas</h2><table><tr><th>ID</th><th>Cliente ID</th><th>Mesa ID</th><th>Fecha/Hora</th><th>Personas</th><th>Estado</th><th>Observación</th></tr><tr><td>1</td><td>4</td><td>3</td><td>2026-12-09T14:00</td><td>4</td><td>confirmada</td><td>Celebracion de cumpleaos familiar.</td></tr><tr><td>2</td><td>1</td><td>5</td><td>2026-12-10T15:00</td><td>7</td><td>pendiente</td><td>Reunion de trabajo, solicitan zona tranquila.</td></tr><tr><td>3</td><td>2</td><td>1</td><td>2026-12-11T08:00</td><td>2</td><td>confirmada</td><td>Mesa junto a la ventana.</td></tr><tr><td>4</td><td>3</td><td>4</td><td>2026-12-12T09:30</td><td>5</td><td>confirmada</td><td>Almuerzo en terraza.</td></tr><tr><td>5</td><td>5</td><td>2</td><td>2026-12-13T14:30</td><td>4</td><td>pendiente</td><td>Requieren silla para bebe.</td></tr></table>
+    </div>
   </div>
 </body>
 </html>

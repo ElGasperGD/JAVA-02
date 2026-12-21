@@ -16,12 +16,16 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class RestauranteRepositorioTXT implements RestauranteRepositorio {
+
+    // // Atributos
     private final String nombreArchivo;
 
+    // // Constructores
     public RestauranteRepositorioTXT(String nombreArchivo) {
         this.nombreArchivo = nombreArchivo;
     }
 
+    // // Métodos
     @Override
     public SistemaRestaurante getSistema() {
         try {

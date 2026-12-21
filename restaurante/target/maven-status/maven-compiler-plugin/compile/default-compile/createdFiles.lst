@@ -1,6 +1,7 @@
 gasp\dominio\DetalleComanda.class
 gasp\infraestructura\RestauranteRepositorioTXT.class
 gasp\aplicacion\ConfiguracionFactory.class
+gasp\infraestructura\RestauranteRepositorioBD$FilaMapper.class
 gasp\presentacion\RestauranteVentana$ExtractorId.class
 gasp\presentacion\RestauranteVentana$MapeadorFila.class
 gasp\presentacion\RestauranteTabla.class
@@ -11,6 +12,7 @@ gasp\presentacion\RestauranteVentana$ConstructorEntidad.class
 gasp\dominio\Configuracion.class
 gasp\dominio\Pedido.class
 gasp\Main.class
+gasp\infraestructura\RestauranteRepositorioBD.class
 gasp\dominio\Cliente.class
 gasp\presentacion\RestauranteConsola.class
 gasp\infraestructura\RestauranteRepositorio.class

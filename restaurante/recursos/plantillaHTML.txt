@@ -20,9 +20,7 @@
       --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -87,16 +85,20 @@
       background-color: var(--accent);
     }
 
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
     table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
       font-size: 0.92rem;
     }
 
@@ -121,9 +123,7 @@
       vertical-align: top;
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+    tr:last-child td { border-bottom: none; }
 
     tbody tr:nth-child(even) td,
     tr:nth-child(even) td {
@@ -143,19 +143,8 @@
     }
 
     @media (max-width: 768px) {
-      body {
-        padding: 16px 12px;
-      }
-
-      h1 {
-        font-size: 1.4rem;
-      }
-
-      table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-      }
+      body { padding: 16px 12px; }
+      h1 { font-size: 1.4rem; }
     }
   </style>
 </head>
@@ -165,7 +154,9 @@
       <h1>{{TITULO}}</h1>
       <p class="resumen">{{RESUMEN}}</p>
     </div>
-    {{CONTENIDO}}
+    <div class="table-wrap">
+      {{CONTENIDO}}
+    </div>
   </div>
 </body>
 </html>

@@ -11,10 +11,10 @@ import gasp.dominio.Producto;
 import gasp.dominio.Reserva;
 import gasp.dominio.SistemaRestaurante;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 
 public class RestauranteHTML {
 
@@ -61,7 +61,11 @@ public class RestauranteHTML {
                     .replace("{{RESUMEN}}", escaparHtml(resumen))
                     .replace("{{CONTENIDO}}", contenidoHtml);
 
-            Files.writeString(Path.of(archivoSalida), htmlFinal, StandardCharsets.UTF_8);
+            Path salida = Path.of(archivoSalida);
+            if (salida.getParent() != null) {
+                Files.createDirectories(salida.getParent());
+            }
+            Files.writeString(salida, htmlFinal, StandardCharsets.UTF_8);
             System.out.println("HTML generado en: " + archivoSalida);
         } catch (IOException e) {
             throw new RuntimeException("Error procesando HTML (" + archivoSalida + " / " + archivoPlantilla + ")", e);
@@ -69,11 +73,22 @@ public class RestauranteHTML {
     }
 
     private String cargarPlantilla() throws IOException {
+        // 1. Intentar desde el disco (ruta relativa a la raíz del proyecto)
         Path ruta = Path.of(archivoPlantilla);
-        if (!Files.exists(ruta)) {
-            throw new IOException("No se encontró el archivo de plantilla: " + archivoPlantilla);
+        if (Files.exists(ruta)) {
+            return Files.readString(ruta, StandardCharsets.UTF_8);
         }
-        return Files.readString(ruta, StandardCharsets.UTF_8);
+
+        // 2. Intentar desde el classpath (src/main/resources)
+        String rutaRecurso = archivoPlantilla.startsWith("/") ? archivoPlantilla : "/" + archivoPlantilla;
+        try (InputStream is = RestauranteHTML.class.getResourceAsStream(rutaRecurso)) {
+            if (is != null) {
+                return new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            }
+        }
+
+        throw new IOException("No se encontró el archivo de plantilla: " + archivoPlantilla
+                + " (directorio actual: " + Path.of("").toAbsolutePath() + ")");
     }
 
     private String construirTablas(SistemaRestaurante sistema) {
