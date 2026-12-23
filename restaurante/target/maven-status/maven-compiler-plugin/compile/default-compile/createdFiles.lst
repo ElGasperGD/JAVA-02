@@ -9,6 +9,7 @@ gasp\dominio\Comanda.class
 gasp\presentacion\RestauranteHTML.class
 gasp\infraestructura\RestauranteRepositorioJSON.class
 gasp\presentacion\RestauranteVentana$ConstructorEntidad.class
+gasp\infraestructura\RestauranteRepositorioBD$Binder.class
 gasp\dominio\Configuracion.class
 gasp\dominio\Pedido.class
 gasp\Main.class

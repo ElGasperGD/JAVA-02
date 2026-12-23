@@ -20,7 +20,7 @@ public class Main {
                 sistema = new SistemaRestaurante();
             }
 
-            PresentacionFactory.mostrar(config, sistema);
+            PresentacionFactory.mostrar(config, sistema, repo);
         } catch (Exception e) {
             System.out.println("Error al cargar o ejecutar con la configuración: " + e.getMessage());
             e.printStackTrace();
